@@ -26,7 +26,7 @@ const registrationRows = [
 const taskRows = [
   {
     id: 'T001', kategori: 'Logistik', tugasan: 'Tempah bas', pic: 'Urus Setia',
-    deadline: '2026-11-25T23:59:00+08:00', status: 'Belum', catatan: ''
+    deadline: '2027-01-01T23:59:00+08:00', status: 'Belum', catatan: ''
   },
   {
     id: 'T002', kategori: 'Kewangan', tugasan: 'Kutip yuran', pic: 'Bendahari',
