@@ -19,6 +19,7 @@ const FACILITATOR_JS = read('web/js/facilitator.js');
 const UI_JS = read('web/js/ui.js');
 const API_JS = read('web/js/api.js');
 const TIME_JS = read('web/js/time.js');
+const URUSETIA_JS = read('web/js/urusetia.js');
 
 test('Code.gs is syntactically valid JavaScript', () => {
   assert.doesNotThrow(() => new Function(CODE));
@@ -108,8 +109,29 @@ test('public stats do not expose participant personal data', () => {
   assert.doesNotMatch(stats, /nama_penjaga/);
 });
 
+test('settings support a list of urus setia contacts', () => {
+  assert.match(CODE, /senarai_urus_setia/);
+  assert.match(CODE, /function parseUrusSetia_/);
+  assert.match(CODE, /function serializeUrusSetia_/);
+  assert.match(CODE, /function urusSetiaList_/);
+  assert.match(CODE, /case 'senarai_urus_setia':/);
+
+  const stats = CODE.slice(
+    CODE.indexOf('function statsPayload_'),
+    CODE.indexOf('function registerPublic_')
+  );
+  assert.match(stats, /urusSetia: urusSetia/);
+  assert.match(stats, /whatsapp: urusSetia\.length \? urusSetia\[0\]\.wa : ''/);
+
+  const register = CODE.slice(
+    CODE.indexOf('function registerPublic_'),
+    CODE.indexOf('function createManualRegistration_')
+  );
+  assert.match(register, /urusSetia: urusSetia/);
+});
+
 test('browser modules never inject dynamic HTML strings', () => {
-  const modules = [ADMIN_JS, REGISTER_JS, FACILITATOR_JS, UI_JS, API_JS, TIME_JS];
+  const modules = [ADMIN_JS, REGISTER_JS, FACILITATOR_JS, UI_JS, API_JS, TIME_JS, URUSETIA_JS];
   modules.forEach((source, index) => {
     assert.doesNotMatch(source, /\.innerHTML\s*=/, `module ${index} assigns innerHTML`);
     assert.doesNotMatch(source, /\.outerHTML\s*=/, `module ${index} assigns outerHTML`);

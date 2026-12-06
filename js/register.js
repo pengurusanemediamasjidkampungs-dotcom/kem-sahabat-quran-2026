@@ -37,6 +37,28 @@ const DEFAULT_END = '2026-12-16T17:00:00+08:00';
 const DEFAULT_CLOSE = '2026-12-07T23:59:00+08:00';
 const STATS_REFRESH_MS = 30000;
 
+/* Alamat: Selangor sahaja (mesti sepadan dengan Code.gs). */
+const SELANGOR_DISTRICTS = [
+  'Gombak', 'Hulu Langat', 'Hulu Selangor', 'Klang', 'Kuala Langat',
+  'Kuala Selangor', 'Petaling', 'Sabak Bernam', 'Sepang'
+];
+
+function isSelangorPostcode(value) {
+  if (!/^\d{5}$/.test(value)) return false;
+  const p = Number(value);
+  return (p >= 40000 && p <= 48300) || (p >= 63000 && p <= 63300) || (p >= 68000 && p <= 68100);
+}
+
+function formatAddress(payload) {
+  return [
+    payload.alamat1,
+    payload.alamat2,
+    `${payload.poskod} ${payload.bandar}`.trim(),
+    payload.daerah,
+    'Selangor'
+  ].filter(Boolean).join(', ');
+}
+
 const state = {
   stats: null,
   configReady: false,
@@ -400,6 +422,11 @@ function collectPayload() {
     nama_penjaga: String(data.get('nama_penjaga') || '').trim(),
     lancar_quran: String(data.get('lancar_quran') || '').trim(),
     alahan_kesihatan: String(data.get('alahan_kesihatan') || '').trim(),
+    alamat1: String(data.get('alamat1') || '').trim(),
+    alamat2: String(data.get('alamat2') || '').trim(),
+    bandar: String(data.get('bandar') || '').trim(),
+    poskod: String(data.get('poskod') || '').replace(/\s/g, ''),
+    daerah: String(data.get('daerah') || '').trim(),
     persetujuan_data: data.get('persetujuan_data') === 'on',
     website: String(data.get('website') || '').trim()
   };
@@ -427,6 +454,23 @@ function validatePayload(payload) {
   }
   if (guardian.length < 2 || guardian.length > 80) {
     errors.nama_penjaga = t('val.guardian');
+  }
+  if (payload.alamat1.length < 3 || payload.alamat1.length > 120) {
+    errors.alamat1 = t('val.addr1');
+  }
+  if (payload.alamat2.length < 2 || payload.alamat2.length > 100) {
+    errors.alamat2 = t('val.addr2');
+  }
+  if (payload.bandar.length < 2 || payload.bandar.length > 60) {
+    errors.bandar = t('val.city');
+  }
+  if (!/^\d{5}$/.test(payload.poskod)) {
+    errors.poskod = t('val.postcode');
+  } else if (!isSelangorPostcode(payload.poskod)) {
+    errors.poskod = t('val.postcodeState');
+  }
+  if (!SELANGOR_DISTRICTS.includes(payload.daerah)) {
+    errors.daerah = t('val.district');
   }
   if (payload.lancar_quran === 'tidak') {
     errors.lancar_quran = t('val.quranNo');
@@ -581,6 +625,7 @@ function printReceipt() {
           : t('form.gender.male')),
         receiptRow(t('rc.guardian'), payload.nama_penjaga),
         receiptRow(t('rc.phone'), payload.tel_penjaga),
+        receiptRow(t('rc.address'), formatAddress(payload)),
         receiptRow(t('rc.fee'), formatRM(response.yuran_rm, 0)),
         receiptRow(t('rc.time'), klDateTime(nowDate()))
       )

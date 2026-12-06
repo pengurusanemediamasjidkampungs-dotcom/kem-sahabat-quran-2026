@@ -115,7 +115,8 @@ Jangan letak token dalam fail ini. `config.js` ialah fail awam.
 
 Kemudian isi tetapan program dalam **admin → Tetapan**:
 
-- Nombor telefon urus setia.
+- Senarai urus setia (nama + no. WhatsApp, maksimum 6; nombor pertama ialah
+  nombor utama untuk bukti bayaran).
 - Butiran bayaran (contoh: nama akaun dan nombor akaun masjid).
 - Kapasiti, yuran, umur minimum/maksimum, tarikh tutup pendaftaran.
 - Buka/tutup pendaftaran.
@@ -202,7 +203,7 @@ Buka `admin.html`, masukkan `ADMIN_TOKEN`. Token disimpan dalam
 | **Bajet** | Item anggaran vs sebenar, jumlah dan baki. |
 | **Kehadiran** | Tanda Hari 1–3 untuk peserta Disahkan. |
 | **Data** | Semak helaian, integriti, sandaran ke Drive, muat turun JSON. |
-| **Tetapan** | Kapasiti, yuran, umur, tarikh, telefon, bayaran, sumber pendaftaran, ujian API. |
+| **Tetapan** | Kapasiti, yuran, umur, tarikh, senarai urus setia, bayaran, sumber pendaftaran, ujian API. |
 
 Peserta yang mendaftar online bermula sebagai `Menunggu` sehingga bayaran
 disahkan. Jika kapasiti penuh, pendaftar baharu masuk `Senarai Tunggu`.
@@ -393,7 +394,8 @@ Jangan mula Fasa 7 sebelum pemilik meluluskan `PLAN-ADDENDUM.md`.
 - [ ] `setupSheets` dan `seedData` dijalankan.
 - [ ] Web App dideploy sebagai **Anyone** dan URL `/exec` diuji.
 - [ ] `API_URL` dalam `web/config.js` diisi.
-- [ ] Telefon urus setia dan butiran bayaran diisi dalam Tetapan.
+- [ ] Senarai urus setia (nama + no. WhatsApp) dan butiran bayaran diisi dalam
+      Tetapan.
 - [ ] Halaman awam diuji pada telefon Android dan iPhone.
 - [ ] Satu pendaftaran ujian dihantar dan muncul dalam admin.
 - [ ] Eksport CSV dibuka betul dalam Excel.

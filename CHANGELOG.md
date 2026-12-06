@@ -233,9 +233,33 @@ November 2026.
   akan menerbitkan kandungan `web/` terus ke URL utama dan `index.html` akar
   tidak lagi digunakan.
 
+## 2026-12-01 — Senarai urus setia berbilang
+
+- `backend/Code.gs`: tetapan baharu `senarai_urus_setia` (JSON, maksimum 6).
+  `tel_urus_setia` kekal sebagai nombor utama/keserasian dan disalin daripada
+  entri pertama. `stats` dan `register` memulangkan `urusSetia:
+  [{ nama, tel, wa }]`; `whatsapp` kekal sebagai nombor pertama.
+- `web/admin.html`, `web/js/admin.js`: bahagian **Urus setia** dengan baris
+  nama + no. WhatsApp, tambah/buang, pengesahan nombor dan had 6. Borang
+  diprapenuhkan dengan dua nombor sedia ada hanya apabila tetapan masih kosong.
+- `web/js/urusetia.js` (baru): parser, normalisasi, serialisasi dan pemformatan
+  nombor kongsi untuk admin dan halaman awam.
+- `web/index.html`, `web/js/register.js`, `web/css/style.css`: kad WhatsApp
+  dalam Soalan Lazim dan footer, serta pautan urus setia lain pada skrin
+  kejayaan. Butang bukti bayaran kekal ke nombor utama.
+- `web/js/i18n-data.js`: teks `urusetia.*` dan `success.otherContacts` dalam
+  BM/EN/AR.
+- `tests/urusetia.test.js` (baru) dan kemas kini `tests/backend.test.js`,
+  `tests/api-smoke.js`.
+- Ujian projek: **62 lulus**.
+
+**Tindakan pemilik:** deploy semula `Code.gs` (Deploy → Manage deployments →
+Edit → New version → Deploy), kemudian semak admin → Tetapan → Urus setia dan
+simpan.
+
 ## Status ujian
 
-- Ujian projek: **53 lulus**.
+- Ujian projek: **62 lulus**.
 - Ujian MCP: **38 lulus**.
 - Ujian pelayar (Chrome headless + CDP, API palsu): **36/36 lulus** —
   log masuk admin dan token salah, nilai dashboard dan kewangan, label masa,

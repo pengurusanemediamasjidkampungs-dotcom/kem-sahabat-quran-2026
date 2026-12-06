@@ -477,10 +477,14 @@
                 <label class="field-label" for="setting-tarikh-tutup">Tutup pendaftaran</label>
                 <input class="input" id="setting-tarikh-tutup" name="tarikh_tutup_daftar" type="datetime-local" required>
               </div>
-              <div class="field">
-                <label class="field-label" for="setting-tel">No. telefon urus setia</label>
-                <input class="input" id="setting-tel" name="tel_urus_setia" type="tel" placeholder="Contoh: 012-3456789">
-                <p class="hint">Gunakan nombor WhatsApp rasmi urus setia.</p>
+              <div class="field field-full">
+                <span class="field-label">Urus setia</span>
+                <p class="hint">Nombor pertama digunakan untuk butang "Hantar bukti bayaran". Klik Tambah untuk urus setia lain.</p>
+                <div class="urusetia-rows" id="urusetia-rows"></div>
+                <div class="urusetia-actions">
+                  <button class="btn btn-outline btn-sm" type="button" id="urusetia-add">+ Tambah urus setia</button>
+                  <span class="hint" id="urusetia-limit">Maksimum 6 urus setia.</span>
+                </div>
               </div>
               <div class="field">
                 <label class="field-label" for="setting-sumber">Sumber pendaftaran</label>

@@ -184,7 +184,10 @@ Kunci lalai:
 - `tarikh_tamat=2026-12-16T17:00:00+08:00`
 - `tarikh_tutup_daftar=2026-12-07T23:59:00+08:00`
 - `pendaftaran_dibuka=true`
-- `tel_urus_setia=[ISI ...]`
+- `tel_urus_setia=[ISI ...]` — nombor utama (keserasian lama)
+- `senarai_urus_setia=[]` — JSON `[{ "nama": "...", "tel": "01..." }]`,
+  maksimum 6. Nombor pertama disalin ke `tel_urus_setia` dan digunakan untuk
+  butang bukti bayaran. Jika kosong, sistem jatuh balik kepada `tel_urus_setia`.
 - `butiran_bayaran=[ISI ...]`
 - `sumber_pendaftaran=sistem` / `sheet_luar`
 - `sheet_luar_id`, `sheet_luar_tab`
@@ -268,7 +271,12 @@ Kod ralat biasa:
 untuk keserasian. Medan: `kapasiti`, `disahkan`, `menunggu`, `senaraiTunggu`,
 `batal`, `jumlahPendaftaran`, `bakiSlot`, `penuh`, `pendaftaranDibuka`,
 `tarikhTutup`, `tarikhMula`, `tarikhTamat`, `yuran`, `umurMin`, `umurMax`,
-`sumber`, `amaranSumber`, `whatsapp`.
+`sumber`, `amaranSumber`, `whatsapp`, `urusSetia`.
+
+`urusSetia` ialah senarai `{ nama, tel, wa }` untuk kad WhatsApp awam. `whatsapp`
+ialah nombor pertama dalam senarai itu (atau `tel_urus_setia` lama jika senarai
+kosong). Respons `register` turut memulangkan `whatsapp` dan `urusSetia` supaya
+skrin kejayaan boleh memaparkan butang utama dan pautan urus setia lain.
 
 ### 5.3 Tindakan pentadbir
 
@@ -343,7 +351,7 @@ POST action=register
    |       aktif >= kapasiti -> status = Senarai Tunggu
    |       else -> status = Menunggu
 10. Jana ID seterusnya, appendRow, log
-11. Balas { id, status, yuran_rm, mesejBayaran, whatsapp, bakiSlot }
+11. Balas { id, status, yuran_rm, mesejBayaran, whatsapp, urusSetia, bakiSlot }
 ```
 
 Nota:
@@ -372,12 +380,16 @@ Bahagian:
 3. Harga: RM180 dicoret, RM120, lencana online RM110.
 4. Ringkasan program dan jadual.
 5. Borang pendaftaran.
-6. Skrin kejayaan: ID, status, yuran, arahan bayaran, pautan WhatsApp.
-7. Soalan lazim dan footer.
+6. Skrin kejayaan: ID, status, yuran, arahan bayaran, pautan WhatsApp utama
+   dan pautan urus setia lain.
+7. Soalan lazim dan footer dengan kad urus setia yang boleh diklik.
 
 `register.js`:
 
 - Memuat `stats` dan menyegerakkan jam pelayan.
+- Memaparkan `stats.urusSetia` sebagai kad WhatsApp (nama, nombor, pautan
+  `wa.me`). Jika API lama hanya memulangkan `whatsapp`, nombor tunggal itu
+  digunakan. Jika tiada nombor langsung, teks lalai tiga bahasa dipaparkan.
 - Mengesahkan medan di klien untuk pengalaman pengguna; server tetap mengesahkan.
 - Menghantar POST dan mengendalikan ralat BM.
 - Menyembunyikan borang jika pendaftaran ditutup.
@@ -419,8 +431,8 @@ Tab: **Dashboard**, **Daftar**, **Checklist**, **Milestone**, **Bajet**,
 - Bajet: item, jumlah, baki, kategori.
 - Kehadiran: peserta Disahkan, kotak Hari 1–3, kiraan.
 - Data: `db.info`, `db.setup`, `db.backup`, muat turun JSON.
-- Tetapan: kapasiti, yuran, umur, tarikh, buka/tutup, telefon, bayaran,
-  sumber pendaftaran, ujian API.
+- Tetapan: kapasiti, yuran, umur, tarikh, buka/tutup, senarai urus setia
+  (nama + no. WhatsApp, maksimum 6), bayaran, sumber pendaftaran, ujian API.
 
 ### 7.3 Fasilitator `web/fasilitator.html`
 

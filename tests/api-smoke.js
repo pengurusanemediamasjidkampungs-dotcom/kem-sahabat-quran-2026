@@ -92,6 +92,13 @@ async function main() {
   check('stats ada kapasiti', Number.isFinite(Number(stats.kapasiti ?? stats.data?.kapasiti)));
   check('stats ada bakiSlot', Number.isFinite(Number(stats.bakiSlot ?? stats.data?.bakiSlot)));
   check('stats tidak mendedahkan data peribadi', !hasPii(stats));
+  const statsData = stats.data || stats;
+  check('stats ada urusSetia array', Array.isArray(statsData.urusSetia));
+  check(
+    'setiap urusSetia ada nama dan nombor WhatsApp',
+    Array.isArray(statsData.urusSetia) &&
+      statsData.urusSetia.every((entry) => entry && typeof entry.nama === 'string' && typeof entry.wa === 'string')
+  );
   check('serverTime ISO +08:00', /\+08:00$/.test(String(stats.serverTime || '')));
   check('respons < 8 saat', Number(stats.__ms) < 8000, `${stats.__ms} ms`);
 

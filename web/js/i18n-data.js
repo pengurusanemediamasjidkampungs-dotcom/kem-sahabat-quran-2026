@@ -648,6 +648,47 @@ export const STRINGS = {
     'Mother, father or guardian’s name',
     'اسم الأم أو الأب أو ولي الأمر'
   ],
+  'urusetia.hint': [
+    'Klik kad untuk membuka WhatsApp.',
+    'Tap a card to open WhatsApp.',
+    'اضغط على البطاقة لفتح واتساب.'
+  ],
+  'success.otherContacts': [
+    'Atau hantar bukti kepada urus setia lain:',
+    'Or send the proof to another secretariat contact:',
+    'أو أرسل الإثبات إلى جهة اتصال أخرى في الأمانة:'
+  ],
+  'form.addr1.label': [
+    'Alamat Line 1 (No. rumah/lot, nama/no. jalan/lorong)',
+    'Address Line 1 (house/lot no., street name/no.)',
+    'العنوان – السطر 1 (رقم المنزل/القطعة، اسم/رقم الشارع)'
+  ],
+  'form.addr1.ph': [
+    'Contoh: No. 12, Jalan Kenanga 3/5',
+    'e.g. No. 12, Jalan Kenanga 3/5',
+    'مثال: No. 12, Jalan Kenanga 3/5'
+  ],
+  'form.addr2.label': [
+    'Alamat Line 2 (Taman/Kampung/Tempat)',
+    'Address Line 2 (Taman/Kampung/Area)',
+    'العنوان – السطر 2 (الحي/القرية/المكان)'
+  ],
+  'form.addr2.ph': [
+    'Contoh: Taman Bunga Raya',
+    'e.g. Taman Bunga Raya',
+    'مثال: Taman Bunga Raya'
+  ],
+  'form.city.label': ['Alamat Line 3 (Bandar)', 'Address Line 3 (City/Town)', 'العنوان – السطر 3 (المدينة)'],
+  'form.city.ph': ['Contoh: Banting', 'e.g. Banting', 'مثال: Banting'],
+  'form.postcode.label': ['Alamat Line 4 (Poskod)', 'Address Line 4 (Postcode)', 'العنوان – السطر 4 (الرمز البريدي)'],
+  'form.postcode.ph': ['Contoh: 42700', 'e.g. 42700', 'مثال: 42700'],
+  'form.district.label': ['Daerah', 'District', 'المنطقة'],
+  'form.state.label': ['Negeri', 'State', 'الولاية'],
+  'form.state.hint': [
+    'Pendaftaran untuk alamat di Selangor sahaja.',
+    'Registration is open to addresses in Selangor only.',
+    'التسجيل متاح للعناوين داخل ولاية سلاغور فقط.'
+  ],
   'form.quran.label': [
     'Adakah peserta lancar membaca Al-Quran?',
     'Can the participant read the Quran fluently?',
@@ -681,9 +722,9 @@ export const STRINGS = {
     'أوافق على استخدام بيانات المشارك الشخصية لإدارة مخيم 2026 فقط، وأؤكد أن المشارك يجيد قراءة القرآن.'
   ],
   'form.privacyHtml': [
-    '<b>Notis privasi:</b> Kami mengumpul nama, umur, jantina, nama dan nombor telefon penjaga, serta maklumat alahan untuk pengurusan program, keselamatan dan komunikasi. Data tidak digunakan untuk pengiklanan dan tidak dikongsi secara terbuka. Hubungi urus setia jika anda ingin membetulkan atau memadam maklumat.',
-    '<b>Privacy notice:</b> We collect the participant’s name, age, gender, guardian’s name and phone number, and allergy information for programme management, safety and communication. The data is not used for advertising and is not shared publicly. Contact the secretariat to correct or delete the information.',
-    '<b>إشعار الخصوصية:</b> نجمع اسم المشارك وعمره وجنسه واسم ولي الأمر ورقم هاتفه ومعلومات الحساسية لإدارة البرنامج والسلامة والتواصل. لا تُستخدم البيانات للإعلان ولا تُشارك علنًا. تواصل مع الأمانة لتعديل المعلومات أو حذفها.'
+    '<b>Notis privasi:</b> Kami mengumpul nama, umur, jantina, nama dan nombor telefon penjaga, alamat kediaman, serta maklumat alahan untuk pengurusan program, keselamatan dan komunikasi. Data tidak digunakan untuk pengiklanan dan tidak dikongsi secara terbuka. Hubungi urus setia jika anda ingin membetulkan atau memadam maklumat.',
+    '<b>Privacy notice:</b> We collect the participant’s name, age, gender, guardian’s name and phone number, home address, and allergy information for programme management, safety and communication. The data is not used for advertising and is not shared publicly. Contact the secretariat to correct or delete the information.',
+    '<b>إشعار الخصوصية:</b> نجمع اسم المشارك وعمره وجنسه واسم ولي الأمر ورقم هاتفه وعنوان السكن ومعلومات الحساسية لإدارة البرنامج والسلامة والتواصل. لا تُستخدم البيانات للإعلان ولا تُشارك علنًا. تواصل مع الأمانة لتعديل المعلومات أو حذفها.'
   ],
   'form.footHint': [
     'Dengan menghantar borang, anda akan menerima rujukan pendaftaran. Bayaran dibuat selepas itu mengikut arahan yang dipaparkan.',
@@ -1045,6 +1086,36 @@ export const STRINGS = {
     'Please enter the guardian’s name (2 to 80 characters).',
     'يرجى إدخال اسم ولي الأمر (من 2 إلى 80 حرفًا).'
   ],
+  'val.addr1': [
+    'Sila masukkan No. rumah/lot dan nama/no. jalan (3 hingga 120 aksara).',
+    'Please enter the house/lot no. and street name/no. (3 to 120 characters).',
+    'يرجى إدخال رقم المنزل/القطعة واسم/رقم الشارع (من 3 إلى 120 حرفًا).'
+  ],
+  'val.addr2': [
+    'Sila masukkan Taman/Kampung/Tempat.',
+    'Please enter the Taman/Kampung/Area.',
+    'يرجى إدخال الحي/القرية/المكان.'
+  ],
+  'val.city': [
+    'Sila masukkan nama bandar.',
+    'Please enter the city/town.',
+    'يرجى إدخال اسم المدينة.'
+  ],
+  'val.postcode': [
+    'Poskod mesti 5 digit.',
+    'The postcode must be 5 digits.',
+    'يجب أن يتكون الرمز البريدي من 5 أرقام.'
+  ],
+  'val.postcodeState': [
+    'Pendaftaran terhad kepada alamat di Selangor sahaja. Sila semak poskod.',
+    'Registration is limited to addresses in Selangor. Please check the postcode.',
+    'التسجيل مقتصر على العناوين في سلاغور. يرجى التحقق من الرمز البريدي.'
+  ],
+  'val.district': [
+    'Sila pilih daerah di Selangor.',
+    'Please select a district in Selangor.',
+    'يرجى اختيار منطقة في سلاغور.'
+  ],
   'val.quranNo': [
     'Program ini memerlukan peserta yang lancar membaca Al-Quran.',
     'This programme requires participants who read the Quran fluently.',
@@ -1079,6 +1150,7 @@ export const STRINGS = {
   'rc.gender': ['Jantina', 'Gender', 'الجنس'],
   'rc.guardian': ['Penjaga', 'Guardian', 'ولي الأمر'],
   'rc.phone': ['No. telefon penjaga', 'Guardian phone no.', 'هاتف ولي الأمر'],
+  'rc.address': ['Alamat', 'Address', 'العنوان'],
   'rc.fee': ['Yuran', 'Fee', 'الرسوم'],
   'rc.time': ['Masa pendaftaran', 'Registration time', 'وقت التسجيل'],
   'rc.org': [

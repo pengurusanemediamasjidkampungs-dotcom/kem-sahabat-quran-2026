@@ -765,6 +765,11 @@ function openManualRegistration() {
       { name: 'jantina', label: 'Jantina', type: 'select', options: ['Lelaki', 'Perempuan'], placeholder: 'Pilih…', required: true },
       { name: 'nama_penjaga', label: 'Nama penjaga', required: true },
       { name: 'tel_penjaga', label: 'No. telefon penjaga', type: 'tel', placeholder: '012-3456789', required: true },
+      { name: 'alamat1', label: 'Alamat Line 1 (No. rumah/lot, nama/no. jalan/lorong)', full: true, placeholder: 'Pilihan' },
+      { name: 'alamat2', label: 'Alamat Line 2 (Taman/Kampung/Tempat)', full: true },
+      { name: 'bandar', label: 'Alamat Line 3 (Bandar)' },
+      { name: 'poskod', label: 'Alamat Line 4 (Poskod)', inputmode: 'numeric', pattern: '[0-9]{5}' },
+      { name: 'daerah', label: 'Daerah (Selangor)', type: 'select', placeholder: 'Pilih…', options: ['Gombak', 'Hulu Langat', 'Hulu Selangor', 'Klang', 'Kuala Langat', 'Kuala Selangor', 'Petaling', 'Sabak Bernam', 'Sepang'] },
       { name: 'status', label: 'Status pendaftaran', type: 'select', options: ['Disahkan', 'Menunggu', 'Senarai Tunggu'], required: true },
       { name: 'status_bayaran', label: 'Status bayaran', type: 'select', options: STATUS_PAY, required: true },
       { name: 'rujukan_bayaran', label: 'Rujukan bayaran', placeholder: 'Pilihan' },
@@ -822,7 +827,7 @@ function exportRegistrationsCsv() {
   const headers = [
     'id', 'masa_daftar', 'nama_peserta', 'umur', 'jantina', 'nama_penjaga', 'tel_penjaga',
     'alahan_kesihatan', 'kaedah_daftar', 'yuran_rm', 'status_bayaran', 'rujukan_bayaran',
-    'status', 'catatan'
+    'status', 'catatan', 'alamat1', 'alamat2', 'bandar', 'poskod', 'daerah', 'negeri'
   ];
   const lines = [headers.join(',')];
   rows.forEach((row) => {

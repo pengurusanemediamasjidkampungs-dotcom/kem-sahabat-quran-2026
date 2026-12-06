@@ -142,6 +142,22 @@ export const CONFIG = {
 7. Kemas kini `SITE_URL` dalam `web/config.js` dan `og:image` dalam `web/index.html`
    dengan URL penuh supaya pratonton WhatsApp betul.
 
+### 8.1 Senarai urus setia
+
+Selepas Web App dan admin berfungsi:
+
+1. Buka admin → **Tetapan** → bahagian **Urus setia**.
+2. Borang sudah diprapenuhkan dengan dua nombor sedia ada. Sahkan nama dan
+   nombor, atau buang baris yang tidak digunakan.
+3. Klik **+ Tambah urus setia** untuk baris baharu (maksimum 6). Nombor pertama
+   ialah nombor utama untuk butang **Hantar bukti bayaran**.
+4. Klik **Simpan Tetapan**. Nombor pertama disalin ke `tel_urus_setia` untuk
+   keserasian dengan deployment lama.
+5. Buka halaman awam → bahagian **Soalan lazim → Siapa boleh saya hubungi?**
+   dan footer. Setiap kad mesti membuka WhatsApp dengan mesej awal.
+6. Jika kad tidak muncul, pastikan `Code.gs` versi baharu sudah di-deploy
+   (lihat bahagian 9), kemudian muat semula halaman.
+
 ## 9. Setiap kali kod backend diubah
 
 Ini perangkap paling biasa:
@@ -204,6 +220,7 @@ Jika pendaftaran sudah dibuat melalui Google Form atau Sheet lain:
 - [ ] Pendaftaran ujian muncul dalam admin.
 - [ ] Token salah ditolak.
 - [ ] Admin boleh tambah tugasan dan milestone.
+- [ ] Senarai urus setia disimpan dan kad WhatsApp muncul di halaman awam.
 - [ ] Eksport CSV dibuka betul dalam Excel.
 - [ ] `TODO-PEMILIK.md` tiada placeholder yang tinggal untuk telefon/bayaran.
 - [ ] Sandaran pertama dibuat.

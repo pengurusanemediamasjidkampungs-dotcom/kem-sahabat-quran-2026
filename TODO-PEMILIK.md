@@ -17,9 +17,12 @@
 - [ ] **Deploy Web App**: Execute as **Me**, Who has access **Anyone**.
 - [ ] Salin URL `/exec` dan tampal ke `web/config.js` sebagai `API_URL`.
       Placeholder semasa: `ISI_DEPLOYMENT_ID`.
-- [ ] **Isi no. telefon urus setia** di admin → Tetapan → `tel_urus_setia`.
-      Placeholder semasa dalam `backend/Code.gs`:
-      `[ISI NOMBOR TELEFON URUS SETIA]`.
+- [ ] **Isi senarai urus setia** di admin → Tetapan → **Urus setia**
+      (nama + no. WhatsApp, maksimum 6). Nombor pertama menjadi nombor utama
+      untuk butang bukti bayaran. Borang admin sudah diprapenuhkan dengan
+      `Ustaz Naudi` dan `Ustaz Aiman`; sahkan kedua-duanya masih betul.
+      Placeholder lama `tel_urus_setia` dalam `backend/Code.gs` kekal sebagai
+      sandaran: `[ISI NOMBOR TELEFON URUS SETIA]`.
 - [ ] **Isi butiran bayaran** di admin → Tetapan → `butiran_bayaran`.
       Placeholder semasa: `[ISI BUTIRAN BAYARAN: contohnya pindahan bank ke akaun masjid]`.
 - [ ] **Uji API** di admin → Tetapan → "Uji API". Pastikan respons `ok: true`.
@@ -70,7 +73,10 @@
 
 ### C3. `backend/Code.gs` (nilai lalai Tetapan)
 
-- [ ] `tel_urus_setia` — `[ISI NOMBOR TELEFON URUS SETIA]`.
+- [ ] `tel_urus_setia` — `[ISI NOMBOR TELEFON URUS SETIA]` (sandaran lama).
+- [ ] `senarai_urus_setia` — kosong secara lalai. Isi melalui admin → Tetapan,
+      bukan dengan mengubah kod. Format dalam Sheet ialah JSON
+      `[{"nama":"...","tel":"01..."}]`.
 - [ ] `butiran_bayaran` — `[ISI BUTIRAN BAYARAN: contohnya pindahan bank ke akaun masjid]`.
 
 ### C4. `web/data/seed-jawatankuasa.json` (13 jawatan)

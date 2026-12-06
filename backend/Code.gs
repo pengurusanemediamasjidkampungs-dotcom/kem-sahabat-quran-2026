@@ -9,6 +9,7 @@
 
 var TZ_ = 'Asia/Kuala_Lumpur';
 var TZ_SUFFIX_ = '+08:00';
+var MAX_URUSETIA_ = 6;
 
 var SHEETS_ = {
   Pendaftaran: [
@@ -38,6 +39,7 @@ var DEFAULT_SETTINGS_ = {
   tarikh_tutup_daftar: '2026-12-07T23:59:00+08:00',
   pendaftaran_dibuka: 'true',
   tel_urus_setia: '[ISI NOMBOR TELEFON URUS SETIA]',
+  senarai_urus_setia: '',
   butiran_bayaran: '[ISI BUTIRAN BAYARAN: contohnya pindahan bank ke akaun masjid]',
   umur_min: '10',
   umur_max: '18',
@@ -471,6 +473,7 @@ function buildSeedBudgetRow_(item, index) {
 function statsPayload_(db) {
   var settings = getSettings_(db);
   var capacity = toInteger_(settings.kapasiti, 40);
+  var urusSetia = urusSetiaList_(settings);
   var now = new Date();
   var closeDate = parseDate_(settings.tarikh_tutup_daftar);
   var open = isRegistrationOpen_(settings, now);
@@ -530,7 +533,8 @@ function statsPayload_(db) {
     umurMax: toInteger_(settings.umur_max, 18),
     sumber: source,
     amaranSumber: warning,
-    whatsapp: whatsappNumber_(settings.tel_urus_setia)
+    whatsapp: urusSetia.length ? urusSetia[0].wa : '',
+    urusSetia: urusSetia
   };
 
   return Object.assign({ ok: true, data: stats }, stats);
@@ -538,6 +542,7 @@ function statsPayload_(db) {
 
 function registerPublic_(db, payload) {
   var settings = getSettings_(db);
+  var urusSetia = urusSetiaList_(settings);
   var onlineFee = Math.max(0, toNumber_(settings.yuran_promo, 120) - toNumber_(settings.diskaun_online, 10));
 
   // Honeypot: reply as if successful, but never save.
@@ -549,7 +554,8 @@ function registerPublic_(db, payload) {
         status: 'Menunggu',
         yuran_rm: onlineFee,
         mesejBayaran: '',
-        whatsapp: '',
+        whatsapp: urusSetia.length ? urusSetia[0].wa : '',
+        urusSetia: urusSetia,
         tarikhTutup: settings.tarikh_tutup_daftar || ''
       }
     };
@@ -612,7 +618,8 @@ function registerPublic_(db, payload) {
         status: status,
         yuran_rm: fee,
         mesejBayaran: settings.butiran_bayaran || '',
-        whatsapp: whatsappNumber_(settings.tel_urus_setia),
+        whatsapp: urusSetia.length ? urusSetia[0].wa : '',
+        urusSetia: urusSetia,
         tarikhTutup: settings.tarikh_tutup_daftar || '',
         bakiSlot: Math.max(0, capacity - active - (status === 'Menunggu' ? 1 : 0))
       }
@@ -1173,6 +1180,15 @@ function settingsSet_(db, payload) {
     changed[key] = next[key];
   });
 
+  // The first contact is the primary number used by the legacy `whatsapp` field.
+  // Clearing the list also clears the legacy number so it cannot reappear.
+  if (changed.senarai_urus_setia !== undefined) {
+    var contacts = parseUrusSetia_(changed.senarai_urus_setia);
+    var primary = contacts.length ? normalizePhone_(contacts[0].tel) : '';
+    next.tel_urus_setia = primary;
+    changed.tel_urus_setia = primary;
+  }
+
   var minAge = toInteger_(next.umur_min, 10);
   var maxAge = toInteger_(next.umur_max, 18);
   if (minAge > maxAge) throw apiError_('Umur minimum tidak boleh melebihi umur maksimum.', 'VALIDATION');
@@ -1262,6 +1278,8 @@ function coerceSetting_(key, value) {
       return cleanText_(value, 100);
     case 'tel_urus_setia':
       return cleanText_(value, 40);
+    case 'senarai_urus_setia':
+      return serializeUrusSetia_(value);
     case 'butiran_bayaran':
       return cleanText_(value, 800);
     default:
@@ -1637,6 +1655,113 @@ function whatsappNumber_(value) {
   // Nombor 01x yang hilang sifar depan dalam Sheets (contoh 136930292).
   if (/^1\d{8,9}$/.test(digits)) return '60' + digits;
   return digits.length >= 9 ? digits : '';
+}
+
+/* ------------------------------------------------------------------ */
+/* Urus setia contacts                                                 */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Accepts a JSON array, an array from the admin form, or the legacy
+ * "Nama | 013-..." line format. Invalid entries are kept so the admin
+ * can correct them instead of losing data silently.
+ */
+function parseUrusSetia_(value) {
+  if (Array.isArray(value)) {
+    return value.map(function (item) {
+      if (item && typeof item === 'object') {
+        return {
+          nama: item.nama || item.name || '',
+          tel: item.tel || item.phone || ''
+        };
+      }
+      return { nama: '', tel: item };
+    });
+  }
+
+  var text = String(value === null || value === undefined ? '' : value).trim();
+  if (!text) return [];
+
+  if (text.charAt(0) === '[') {
+    try {
+      var parsed = JSON.parse(text);
+      if (Array.isArray(parsed)) return parseUrusSetia_(parsed);
+    } catch (err) {
+      // Fall through to the legacy line format.
+    }
+  }
+
+  var list = [];
+  text.split(/\r?\n|;/).forEach(function (line) {
+    var row = String(line || '').trim();
+    if (!row) return;
+    var parts = row.split('|');
+    if (parts.length >= 2) {
+      list.push({ nama: parts[0].trim(), tel: parts[1].trim() });
+    } else {
+      list.push({ nama: '', tel: row });
+    }
+  });
+  return list;
+}
+
+function serializeUrusSetia_(value) {
+  var entries = parseUrusSetia_(value);
+  var out = [];
+  var seen = {};
+
+  entries.forEach(function (entry) {
+    var nama = cleanText_(entry.nama, 60);
+    var rawTel = cleanText_(entry.tel, 30);
+    var tel = normalizePhone_(entry.tel);
+    if (!tel) {
+      throw apiError_(
+        rawTel
+          ? 'Nombor WhatsApp urus setia tidak sah: ' + rawTel + '. Contoh: 013-693 0292.'
+          : 'Sila masukkan nombor WhatsApp urus setia. Contoh: 013-693 0292.',
+        'VALIDATION'
+      );
+    }
+    if (seen[tel]) {
+      throw apiError_('Nombor urus setia berulang: ' + tel + '.', 'VALIDATION');
+    }
+    seen[tel] = true;
+    out.push({ nama: nama || 'Urus Setia', tel: tel });
+  });
+
+  if (out.length > MAX_URUSETIA_) {
+    throw apiError_('Maksimum ' + MAX_URUSETIA_ + ' urus setia dibenarkan.', 'VALIDATION');
+  }
+  return out.length ? JSON.stringify(out) : '';
+}
+
+/**
+ * Public contact list. Falls back to the legacy single number so existing
+ * installations keep working without changing their Sheet.
+ */
+function urusSetiaList_(settings) {
+  var entries = parseUrusSetia_(settings && settings.senarai_urus_setia);
+  var out = [];
+  var seen = {};
+
+  entries.forEach(function (entry) {
+    var tel = normalizePhone_(entry.tel);
+    if (!tel || seen[tel]) return;
+    seen[tel] = true;
+    out.push({
+      nama: cleanText_(entry.nama, 60) || 'Urus Setia',
+      tel: tel,
+      wa: whatsappNumber_(tel)
+    });
+  });
+
+  if (!out.length) {
+    var primary = normalizePhone_(settings && settings.tel_urus_setia);
+    if (primary) {
+      out.push({ nama: 'Urus Setia', tel: primary, wa: whatsappNumber_(primary) });
+    }
+  }
+  return out.slice(0, MAX_URUSETIA_);
 }
 
 /* ------------------------------------------------------------------ */

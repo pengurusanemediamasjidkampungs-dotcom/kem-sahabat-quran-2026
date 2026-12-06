@@ -129,7 +129,7 @@
               <span data-i18n="hero.quotaLabel">daripada 40 slot masih terbuka</span>
             </div>
             <div class="hero-video">
-              <video autoplay muted loop playsinline preload="metadata" poster="assets/masjid-udara.jpg" aria-label="Pandangan udara Masjid Kampung Sungai Lang Baru">
+              <video autoplay muted loop playsinline preload="metadata" poster="assets/montaj-iklan-ksq26.webm" aria-label="Pandangan udara Masjid Kampung Sungai Lang Baru">
                 <source src="assets/montaj-iklan-ksq26.webm" type="video/webm">
                 <source src="assets/montaj-iklan-ksq26.mp4" type="video/mp4">
               </video>
@@ -496,6 +496,53 @@
               </div>
 
               <div class="field field-full">
+                <label class="field-label" for="alamat1" data-i18n="form.addr1.label">Alamat Line 1 (No. rumah/lot, nama/no. jalan/lorong)</label>
+                <input class="input" id="alamat1" name="alamat1" type="text" autocomplete="address-line1" maxlength="120" required data-i18n-placeholder="form.addr1.ph" placeholder="Contoh: No. 12, Jalan Kenanga 3/5">
+                <p class="error-text" data-error-for="alamat1"></p>
+              </div>
+
+              <div class="field field-full">
+                <label class="field-label" for="alamat2" data-i18n="form.addr2.label">Alamat Line 2 (Taman/Kampung/Tempat)</label>
+                <input class="input" id="alamat2" name="alamat2" type="text" autocomplete="address-line2" maxlength="100" required data-i18n-placeholder="form.addr2.ph" placeholder="Contoh: Taman Bunga Raya">
+                <p class="error-text" data-error-for="alamat2"></p>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="bandar" data-i18n="form.city.label">Alamat Line 3 (Bandar)</label>
+                <input class="input" id="bandar" name="bandar" type="text" autocomplete="address-level2" maxlength="60" required data-i18n-placeholder="form.city.ph" placeholder="Contoh: Banting">
+                <p class="error-text" data-error-for="bandar"></p>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="poskod" data-i18n="form.postcode.label">Alamat Line 4 (Poskod)</label>
+                <input class="input" id="poskod" name="poskod" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" required data-i18n-placeholder="form.postcode.ph" placeholder="Contoh: 42700">
+                <p class="error-text" data-error-for="poskod"></p>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="daerah" data-i18n="form.district.label">Daerah</label>
+                <select class="input" id="daerah" name="daerah" required>
+                  <option value="" data-i18n="form.gender.ph">Pilih…</option>
+                  <option value="Gombak">Gombak</option>
+                  <option value="Hulu Langat">Hulu Langat</option>
+                  <option value="Hulu Selangor">Hulu Selangor</option>
+                  <option value="Klang">Klang</option>
+                  <option value="Kuala Langat">Kuala Langat</option>
+                  <option value="Kuala Selangor">Kuala Selangor</option>
+                  <option value="Petaling">Petaling</option>
+                  <option value="Sabak Bernam">Sabak Bernam</option>
+                  <option value="Sepang">Sepang</option>
+                </select>
+                <p class="error-text" data-error-for="daerah"></p>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="negeri_paparan" data-i18n="form.state.label">Negeri</label>
+                <input class="input" id="negeri_paparan" type="text" value="Selangor" readonly tabindex="-1">
+                <p class="hint" data-i18n="form.state.hint">Pendaftaran untuk alamat di Selangor sahaja.</p>
+              </div>
+
+              <div class="field field-full">
                 <span class="field-label" data-i18n="form.quran.label">Adakah peserta lancar membaca Al-Quran?</span>
                 <div class="radio-row" role="radiogroup" data-i18n-aria="a11y.radioQuran" aria-label="Kelancaran membaca Al-Quran">
                   <label><input type="radio" name="lancar_quran" value="ya" required> <span data-i18n="form.quran.yes">Ya</span></label>
@@ -527,7 +574,7 @@
             </div>
 
             <div class="privacy-box mt-2" data-i18n-html="form.privacyHtml">
-              <b>Notis privasi:</b> Kami mengumpul nama, umur, jantina, nama dan nombor telefon penjaga, serta maklumat alahan untuk pengurusan program, keselamatan dan komunikasi. Data tidak digunakan untuk pengiklanan dan tidak dikongsi secara terbuka. Hubungi urus setia jika anda ingin membetulkan atau memadam maklumat.
+              <b>Notis privasi:</b> Kami mengumpul nama, umur, jantina, nama dan nombor telefon penjaga, alamat kediaman, serta maklumat alahan untuk pengurusan program, keselamatan dan komunikasi. Data tidak digunakan untuk pengiklanan dan tidak dikongsi secara terbuka. Hubungi urus setia jika anda ingin membetulkan atau memadam maklumat.
             </div>
 
             <p class="form-error hidden" id="form-error" role="alert"></p>
@@ -571,6 +618,11 @@
           </div>
 
           <p class="hint mt-2" id="success-whatsapp-note"></p>
+
+          <div class="urusetia-success hidden" id="success-other-contacts">
+            <p class="hint" data-i18n="success.otherContacts">Atau hantar bukti kepada urus setia lain:</p>
+            <div class="urusetia-list urusetia-list-compact" id="success-other-list"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -606,9 +658,12 @@
               <summary data-i18n="faq.q5">Bagaimana Hari 3 pada hari Rabu?</summary>
               <p data-i18n="faq.a5">Semua peserta menunaikan solat Zohor berjemaah di Masjid Negeri Shah Alam. Jadual waktu ialah anggaran dan bergantung kepada keadaan trafik.</p>
             </details>
-            <details class="info-details">
+            <details class="info-details" open>
               <summary data-i18n="faq.q6">Siapa boleh saya hubungi?</summary>
-              <p id="faq-contact" class="contact-lines" data-i18n="js.contactDefault">Sila hubungi urus setia masjid untuk pertanyaan lanjut.</p>
+              <p class="hint" data-i18n="urusetia.hint">Klik kad untuk membuka WhatsApp.</p>
+              <div id="urusetia-list" class="urusetia-list" aria-live="polite">
+                <p class="hint contact-lines" data-i18n="js.contactDefault">Urusetia KEM SAHABAT QURAN: 013 693 0292 Ustaz Naudi, 018 2150 108 Ustaz Aiman</p>
+              </div>
             </details>
           </div>
         </div>
@@ -630,8 +685,9 @@
         </div>
         <div>
           <h3 data-i18n="footer.contactTitle">Hubungi</h3>
-          <p class="small contact-lines" id="footer-contact" data-i18n="js.footerContactDefault">Urus setia KSQ 2026</p>
-          <p class="small"><a id="footer-whatsapp" class="hidden" href="#" target="_blank" rel="noopener" data-i18n="footer.whatsapp">WhatsApp urus setia</a></p>
+          <div id="footer-urusetia" class="footer-urusetia">
+            <p class="small contact-lines" data-i18n="js.footerContactDefault">Urusetia KEM SAHABAT QURAN: 013 693 0292 Ustaz Naudi, 018 2150 108 Ustaz Aiman</p>
+          </div>
           <p class="small"><a href="#daftar" data-i18n="footer.register">Daftar peserta</a></p>
         </div>
       </div>
